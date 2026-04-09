@@ -1,24 +1,26 @@
 const errorHandler = (err, req, res, next) => {
-    console.log(err.stack)
-    const contains = err.message.toLowerCase().includes('not found');
+    console.error(err.stack || err);
 
-    if (err.message && contains) {
-        return res.status(404).json({
-            "timestamp": new Date().toISOString(),
-            "status": 404,
-            "error": "Not Found",
-            "message": err.message,
-            "path": req.path
-        });
+    const status = err.status || 500;
+    const message = err.message || 'Internal Server Error';
+
+    let error = 'Internal Server Error';
+
+    if (status === 400) {
+        error = 'Bad Request';
+    } else if (status === 404) {
+        error = 'Not Found';
+    } else if (status === 409) {
+        error = 'Conflict';
     }
 
-    return res.status(500).json({
-        "timestamp": new Date().toISOString(),
-        "status": 500,
-        "error": "Internal Server Error",
-        "path": req.path,
-        message: err.message
-    })
-}
+    return res.status(status).json({
+        timestamp: new Date().toISOString(),
+        status,
+        error,
+        message,
+        path: req.originalUrl
+    });
+};
 
 export default errorHandler;

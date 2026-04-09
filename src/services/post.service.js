@@ -2,14 +2,16 @@ import postRepository from "../repositories/post.repository.js";
 
 class PostService {
     async createPost(author, data) {
-        const tags = [...new Set(data.tags)]
-        return await postRepository.createPost({...data, author, tags});
+        const tags = [...new Set(data.tags)];
+        return await postRepository.createPost({ ...data, author, tags });
     }
 
     async getPostById(id) {
         const post = await postRepository.findPostById(id);
         if (!post) {
-            throw new Error(`Post with id = ${id} not found`);
+            const error = new Error(`Post with id = ${id} not found`);
+            error.status = 404;
+            throw error;
         }
         return post;
     }
@@ -17,7 +19,9 @@ class PostService {
     async deletePost(id) {
         const post = await postRepository.deletePost(id);
         if (!post) {
-            throw new Error(`Post with id = ${id} not found`);
+            const error = new Error(`Post with id = ${id} not found`);
+            error.status = 404;
+            throw error;
         }
         return post;
     }
@@ -25,7 +29,9 @@ class PostService {
     async addLike(id) {
         const post = await postRepository.addLike(id);
         if (!post) {
-            throw new Error(`Post with id = ${id} not found`);
+            const error = new Error(`Post with id = ${id} not found`);
+            error.status = 404;
+            throw error;
         }
         return post;
     }
@@ -35,10 +41,12 @@ class PostService {
     }
 
     async addComment(id, commenter, content) {
-        const comment = {user: commenter, message: content};
+        const comment = { user: commenter, message: content };
         const post = await postRepository.addComment(id, comment);
         if (!post) {
-            throw new Error(`Post with id = ${id} not found`);
+            const error = new Error(`Post with id = ${id} not found`);
+            error.status = 404;
+            throw error;
         }
         return post;
     }
@@ -55,7 +63,9 @@ class PostService {
     async updatePost(id, data) {
         const post = await postRepository.updatePost(id, data);
         if (!post) {
-            throw new Error(`Post with id = ${id} not found`);
+            const error = new Error(`Post with id = ${id} not found`);
+            error.status = 404;
+            throw error;
         }
         return post;
     }

@@ -1,5 +1,5 @@
 {
-  "name": "forum-service",
+  "name": "forum-service-accounting",
   "version": "1.0.0",
   "description": "forum web service",
   "type": "module",
@@ -9,7 +9,7 @@
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
   },
   "keywords": [],
-  "author": "Edward",
+  "author": "ISN",
   "license": "ISC",
   "dependencies": {
     "cross-env": "^10.1.0",
