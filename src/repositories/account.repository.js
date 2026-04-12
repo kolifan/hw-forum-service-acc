@@ -9,6 +9,10 @@ class AccountRepository {
         return User.findOneAndUpdate({login: new RegExp(`^${login}$`, 'i')}, { firstName: firstName, lastName: lastName}, { returnDocument: 'after' }).exec();
     }
 
+    async changePassword(login, newPassword) {
+        return User.findOneAndUpdate({login: new RegExp(`^${login}$`, 'i')}, { password: newPassword}, { returnDocument: 'after' }).exec();
+    }
+
     async getUserByLogin(login) {
         return User.findOne({login: new RegExp(`^${login}$`, 'i')}).exec();
     }

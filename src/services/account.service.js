@@ -14,6 +14,36 @@ class AccountService {
         return accountRepository.createUser(newdata);
     }
 
+    async authenticateUser(login, password) {
+        const user = await accountRepository.getUserByLogin(login);
+        if (!user) {
+            const error = new Error(`Invalid login or password`);
+            error.status = 401;
+            throw error;
+        }
+        const isMatch = await bcrypt.compare(password, user.password);
+        if (!isMatch) {
+            const error = new Error('Invalid login or password');
+            error.status = 401;
+            throw error;
+        }
+        return user;
+    }
+
+    async changePassword(login, password, data) {
+        const user = await this.authenticateUser(login, password);
+        const newPassword = await bcrypt.hash(data.password, 10);
+        const updatedUser = await accountRepository.changePassword(login, newPassword);
+
+        if (!updatedUser) {
+            const error = new Error('User not found');
+            error.status = 404;
+            throw error;
+        }
+
+        return;
+    }
+
     async updateUser(login, data) {
         const newdata = { ...data };
         const user = await accountRepository.getUserByLogin(login);
